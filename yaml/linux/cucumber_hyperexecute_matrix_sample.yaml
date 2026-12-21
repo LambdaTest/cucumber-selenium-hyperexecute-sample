@@ -18,7 +18,7 @@ env:
   # PAT: ${{ .secrets.testKey }}
   CACHE_DIR: m2_cache_dir
 
-# Dependency caching for Windows
+# Dependency caching
 cacheKey: '{{ checksum "pom.xml" }}'
 cacheDirectories:
   - ${CACHE_DIR}
@@ -54,6 +54,6 @@ partialReports:
   type: json
 
 testSuites:
-  - mvn test -Dplatname=linux -Dmaven.repo.local=m2_cache_dir -Dcucumber.options="--tags $cucumbertag"
+  - mvn test -Dplatname=linux -Dmaven.repo.local=m2_cache_dir -Dcucumber.filter.tags="$cucumbertag"
 
 jobLabel: [selenium-cucumber-java, linux, matrix]

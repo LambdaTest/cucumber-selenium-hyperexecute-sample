@@ -8,6 +8,7 @@ import org.openqa.selenium.By;
 import org.openqa.selenium.Keys;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.remote.RemoteWebDriver;
+import org.openqa.selenium.support.ui.ExpectedConditions;
 import org.openqa.selenium.support.ui.WebDriverWait;
 
 import java.time.Duration;
@@ -27,7 +28,9 @@ public class BingSearchSteps extends TestRunner {
 
     @When("^search for LambdaTest$")
     public void click_on_the_text_box() {
-        WebElement searchBox = driver.findElement(By.xpath("//textarea[@id='sb_form_q']"));
+        // Bing serves the search box as <textarea id="sb_form_q"> on Windows/Linux
+        // but as <input id="sb_form_q" type="search"> on macOS, so match on the id only.
+        WebElement searchBox = wait.until(ExpectedConditions.elementToBeClickable(By.id("sb_form_q")));
         searchBox.sendKeys("LambdaTest");
 
         try {
