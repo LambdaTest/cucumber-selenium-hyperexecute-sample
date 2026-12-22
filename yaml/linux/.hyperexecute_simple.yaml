@@ -12,7 +12,7 @@ runtime:
 env:
   CACHE_DIR: m2_cache_dir
 
-# Dependency caching for Windows
+# Dependency caching
 cacheKey: '{{ checksum "pom.xml" }}'
 cacheDirectories:
   - ${CACHE_DIR}
@@ -32,6 +32,6 @@ testDiscovery:
   #command: grep -rni 'Features' -e 'Feature:' | sed 's/.*://'
   command: grep -nri '@' src/main/java/Features --include=\*.feature | sed 's/^.*://'
 
-testRunnerCommand: mvn test `-Dmaven.repo.local=${CACHE_DIR} `-Dcucumber.options="--tags $test"
+testRunnerCommand: mvn test -Dplatname=linux -Dmaven.repo.local=${CACHE_DIR} -Dcucumber.filter.tags="$test"
 
 jobLabel: [selenium-cucumber-java, linux, autosplit-simple]
