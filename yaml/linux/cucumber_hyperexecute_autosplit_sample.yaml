@@ -32,9 +32,6 @@ pre:
   # Skip execution of the tests in the pre step
   - mvn -Dmaven.repo.local=${CACHE_DIR} -Dmaven.test.skip=true clean install
 
-post:
-  - cat yaml/linux/cucumber_hyperexecute_autosplit_sample.yaml
-
 mergeArtifacts: true
 
 uploadArtefacts:

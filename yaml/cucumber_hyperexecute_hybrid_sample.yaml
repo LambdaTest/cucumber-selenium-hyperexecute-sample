@@ -32,9 +32,6 @@ testDiscovery:
 pre:
   - mvn -Dmaven.repo.local=${CACHE_DIR} -Dmaven.test.skip=true clean install
 
-post:
-    - cat yaml/${matrix.os}/cucumber_hyperexecute_matrix_sample.yaml
-
 mergeArtifacts: true
 
 uploadArtefacts:
@@ -54,3 +51,5 @@ partialReports:
 linuxTestRunnerCommand: mvn test -Dplatname=linux -Dmaven.repo.local=m2_cache_dir -Dcucumber.filter.tags="$test"
 winTestRunnerCommand: mvn test `-Dplatname=win `-Dmaven.repo.local=m2_cache_dir `-Dcucumber.filter.tags="$test"
 macTestRunnerCommand: mvn test -Dplatname=mac -Dmaven.repo.local=m2_cache_dir -Dcucumber.filter.tags="$test"
+
+jobLabel: [selenium-cucumber-java, hybrid]

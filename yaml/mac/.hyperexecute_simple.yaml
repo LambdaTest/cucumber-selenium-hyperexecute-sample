@@ -24,6 +24,12 @@ pre:
 
 mergeArtifacts: true
 
+report: true
+partialReports:
+  location: target/cucumber-reports/
+  frameworkName: cucumber
+  type: json
+
 # The below testDiscovery command will give the feature name in the respective feature files
 testDiscovery:
   type: raw
