@@ -24,6 +24,14 @@ pre:
 
 mergeArtifacts: true
 
+uploadArtefacts:
+  - name: XmlReports
+    path:
+      - target/surefire-reports/testng-results.xml
+  - name: JsonReports
+    path:
+      - target/cucumber-reports/CucumberTestReport.json
+
 report: true
 partialReports:
   location: target/cucumber-reports/
