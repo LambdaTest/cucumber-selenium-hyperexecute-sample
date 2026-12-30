@@ -24,6 +24,20 @@ pre:
 
 mergeArtifacts: true
 
+uploadArtefacts:
+  - name: XmlReports
+    path:
+      - target/surefire-reports/testng-results.xml
+  - name: JsonReports
+    path:
+      - target/cucumber-reports/CucumberTestReport.json
+
+report: true
+partialReports:
+  location: target/cucumber-reports/
+  frameworkName: cucumber
+  type: json
+
 # The below testDiscovery command will give the feature name in the respective feature files
 testDiscovery:
   type: raw
